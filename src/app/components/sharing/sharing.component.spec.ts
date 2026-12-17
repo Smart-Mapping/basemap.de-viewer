@@ -1,8 +1,8 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 import { SharingComponent } from './sharing.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('SharingComponent', () => {
 
@@ -16,7 +16,7 @@ describe('SharingComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [SharingComponent],
     imports: [],
-    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 

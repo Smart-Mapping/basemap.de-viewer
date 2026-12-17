@@ -1,6 +1,6 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { Basemap } from 'src/app/entities/basemap';
-import { MapService } from 'src/app/services/map.service';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Basemap } from 'app/entities/basemap';
+import { MapService } from 'app/services/map.service';
 
 /**
  * Component for design menu tab
@@ -9,6 +9,7 @@ import { MapService } from 'src/app/services/map.service';
     selector: 'app-design',
     templateUrl: './design.component.html',
     styleUrls: ['./design.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DesignComponent implements OnInit, AfterViewInit {

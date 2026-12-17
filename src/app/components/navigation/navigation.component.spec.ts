@@ -1,10 +1,10 @@
-import { environment } from 'src/environments/environment';
+import { environment } from 'environments/environment';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NavigationComponent } from './navigation.component';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MenuComponent } from '../menu/menu.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('NavigationComponent', () => {
 
@@ -16,7 +16,7 @@ describe('NavigationComponent', () => {
     declarations: [NavigationComponent, MenuComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     imports: [],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 

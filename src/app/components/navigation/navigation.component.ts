@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
-import { environment } from 'src/environments/environment';
+import { AfterViewInit, Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { environment } from 'environments/environment';
 import { MenuComponent } from '../menu/menu.component';
 
 /**
@@ -9,6 +9,7 @@ import { MenuComponent } from '../menu/menu.component';
     selector: 'app-navigation',
     templateUrl: './navigation.component.html',
     styleUrls: ['./navigation.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NavigationComponent implements AfterViewInit {
