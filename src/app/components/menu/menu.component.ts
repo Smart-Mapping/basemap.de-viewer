@@ -1,6 +1,6 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { MapService } from 'src/app/services/map.service';
-import { environment } from 'src/environments/environment';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { MapService } from 'app/services/map.service';
+import { environment } from 'environments/environment';
 
 /**
  * Component for the menu
@@ -9,6 +9,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-menu',
     templateUrl: './menu.component.html',
     styleUrls: ['./menu.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MenuComponent implements OnInit {

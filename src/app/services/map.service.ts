@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Map, IControl, type AllPaintProperties, setWorkerUrl, GPUInitializationError } from 'maplibre-gl'
 import { HttpClient } from '@angular/common/http';
 import { share } from 'rxjs/operators';
-import { environment } from 'src/environments/environment';
+import { environment } from 'environments/environment';
 import { Layer, LayerGroup } from '../entities/layergroup';
 import { Control } from '../entities/control';
 import { Basemap } from '../entities/basemap';

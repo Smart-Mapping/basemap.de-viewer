@@ -1,9 +1,9 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LayerGroup, Layer } from 'src/app/entities/layergroup';
-import { MapService } from 'src/app/services/map.service';
+import { LayerGroup, Layer } from 'app/entities/layergroup';
+import { MapService } from 'app/services/map.service';
 import { GroupEditorComponent } from './group-editor.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('GroupEditorComponent', () => {
   let component: GroupEditorComponent;
@@ -15,7 +15,7 @@ describe('GroupEditorComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [GroupEditorComponent],
     imports: [],
-    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 

@@ -1,5 +1,5 @@
 import { Map, IControl } from 'maplibre-gl';
-import { environment } from 'src/environments/environment';
+import { environment } from 'environments/environment';
 
 /**
  * Control element for searching addresses

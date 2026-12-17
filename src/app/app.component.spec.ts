@@ -1,16 +1,18 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 @Component({
     selector: 'app-navigation', template: '',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 class MockNavigationComponent { }
 @Component({
     selector: 'app-map', template: '',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 class MockMapComponent { }
@@ -25,7 +27,7 @@ describe('AppComponent', () => {
         MockMapComponent
     ],
     imports: [],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 

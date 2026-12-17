@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { MapService } from 'src/app/services/map.service';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { MapService } from 'app/services/map.service';
 
 /**
  * Component for sharing menu tab
@@ -8,6 +8,7 @@ import { MapService } from 'src/app/services/map.service';
     selector: 'app-sharing',
     templateUrl: './sharing.component.html',
     styleUrls: ['./sharing.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SharingComponent {
