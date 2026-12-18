@@ -12,18 +12,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
+      - name: Setup node
+        uses: actions/setup-node@v3
       - name: Replacements
-        env:
-          GIT_COMMIT: ${{ github.sha }}
         run: |
           sed -i "s/bkgAppId: ''/bkgAppId: '${{ secrets.BKG_APP_ID }}'/g" ./src/environments/environment.prod.ts
-          sed -i "s/version: 'local'/version: '${GIT_COMMIT}'/" ./src/environments/environment.prod.ts
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")
+          sed -i "s/version: 'local'/version: '${VERSION}'/" ./src/environments/environment.prod.ts
       # - name: Running Horusec Security
       #   run: |
       #     curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
       #     horusec start -p="./" -e="true"
-      - name: Setup node
-        uses: actions/setup-node@v3
       - name: Install
         run: npm install
       - name: Audit packages
