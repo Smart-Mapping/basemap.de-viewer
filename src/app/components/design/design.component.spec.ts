@@ -1,6 +1,6 @@
-import { Basemap } from 'src/app/entities/basemap';
+import { Basemap } from 'app/entities/basemap';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 import { DesignComponent } from './design.component';
 
 describe('DesignComponent', () => {

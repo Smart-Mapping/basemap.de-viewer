@@ -1,6 +1,6 @@
-import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { Popup } from 'maplibre-gl'
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 
 /**
  * Component for displaying the map
@@ -10,6 +10,7 @@ import { MapService } from 'src/app/services/map.service';
     encapsulation: ViewEncapsulation.None,
     templateUrl: './map.component.html',
     styleUrls: ['./map.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MapComponent implements OnInit {

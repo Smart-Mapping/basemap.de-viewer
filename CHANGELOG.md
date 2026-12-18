@@ -1,3 +1,9 @@
+## v1.4.10 (2026-12-17)
+
+### Maintenance
+
+* Update Angular to v22
+
 ## v1.4.9 (2026-11-16)
 
 ### Maintenance

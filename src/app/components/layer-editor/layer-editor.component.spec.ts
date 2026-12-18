@@ -1,9 +1,9 @@
-import { Layer, LayerGroup } from 'src/app/entities/layergroup';
+import { Layer, LayerGroup } from 'app/entities/layergroup';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 import { LayerEditorComponent } from './layer-editor.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('LayerEditorComponent', () => {
 
@@ -16,7 +16,7 @@ describe('LayerEditorComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [LayerEditorComponent],
     imports: [],
-    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 

@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DownloadComponent } from './download.component';
 import { LngLat } from 'maplibre-gl'
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('DownloadComponent', () => {
 
@@ -69,7 +69,7 @@ describe('DownloadComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [DownloadComponent],
     imports: [],
-    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [{ provide: MapService, useValue: mapServiceMock }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import saveAs from 'file-saver';
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 
 /**
  * Component for download menu tab
@@ -9,6 +9,7 @@ import { MapService } from 'src/app/services/map.service';
     selector: 'app-download',
     templateUrl: './download.component.html',
     styleUrls: ['./download.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DownloadComponent {

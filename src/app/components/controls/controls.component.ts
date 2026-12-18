@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { MapService } from 'src/app/services/map.service';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { MapService } from 'app/services/map.service';
 
 /**
  * Component for controls menu tab
@@ -8,6 +8,7 @@ import { MapService } from 'src/app/services/map.service';
     selector: 'app-controls',
     templateUrl: './controls.component.html',
     styleUrls: ['./controls.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ControlsComponent {

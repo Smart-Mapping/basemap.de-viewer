@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { PrintFormat } from 'src/app/entities/printformat';
-import { MapService } from 'src/app/services/map.service';
-import { environment } from 'src/environments/environment';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { PrintFormat } from 'app/entities/printformat';
+import { MapService } from 'app/services/map.service';
+import { environment } from 'environments/environment';
 import { saveAs } from 'file-saver';
 import { Map } from 'maplibre-gl'
 import html2canvas from 'html2canvas';
@@ -15,6 +15,7 @@ import distance from '@turf/distance'
     selector: 'app-printing',
     templateUrl: './printing.component.html',
     styleUrls: ['./printing.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PrintingComponent implements OnInit, AfterViewInit {

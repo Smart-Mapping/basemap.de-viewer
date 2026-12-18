@@ -1,9 +1,9 @@
 import { PrintFormat } from './../../entities/printformat';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MapService } from 'src/app/services/map.service';
+import { MapService } from 'app/services/map.service';
 import { PrintingComponent } from './printing.component';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('PrintingComponent', () => {
 
@@ -14,7 +14,7 @@ describe('PrintingComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [PrintingComponent],
     imports: [],
-    providers: [{ provide: MapService, useClass: MapService }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [{ provide: MapService, useClass: MapService }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
   });
 
