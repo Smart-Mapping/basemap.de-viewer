@@ -1,6 +1,7 @@
 export const environment = {
   production: true,
   name: 'basemap.de',
+  version: 'local',
   bkgAppId: '',
   logo: 'assets/basemap-logo-text.svg',
   logo_small: 'assets/basemap-logo-text.svg',

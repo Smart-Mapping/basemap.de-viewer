@@ -19,6 +19,19 @@
     background-color: white;
     pointer-events: all;
     z-index: 3;
+    position: relative;
+}
+.version {
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    text-align: center;
+    color: #666666;
+    font-size: 0.75rem;
+    pointer-events: none;
+}
+.version.with-footer {
+    bottom: 82px;
 }
 .menu-footer {
   width: 500px;
@@ -65,6 +78,9 @@
         border-right: 0;
         height: calc(40% - 60px);
         border-left: 0;
+    }
+    .version.with-footer {
+        bottom: 8px;
     }
     .menu-wrapper {
         display: block;

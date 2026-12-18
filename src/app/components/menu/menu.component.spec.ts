@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { environment } from 'environments/environment';
 import { MapService } from '../../services/map.service';
 import { MenuComponent } from './menu.component';
 
@@ -36,6 +37,10 @@ describe('MenuComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show the build version at the bottom of the menu', () => {
+    expect(fixture.nativeElement.querySelector('.version').textContent).toContain(environment.version);
   });
 
   describe('tests related to ngOnInit()', () => {

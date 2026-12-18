@@ -30,6 +30,7 @@ export class MenuComponent implements OnInit {
 
   logo_1 = environment.footerLogo1
   logo_2 = environment.footerLogo2
+  readonly version = environment.version
 
   /**
    * @ignore

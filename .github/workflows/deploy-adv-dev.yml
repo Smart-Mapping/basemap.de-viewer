@@ -13,8 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
       - name: Replacements
+        env:
+          GIT_COMMIT: ${{ github.sha }}
         run: |
           sed -i "s/bkgAppId: ''/bkgAppId: '${{ secrets.BKG_APP_ID }}'/g" ./src/environments/environment.ts
+          sed -i "s/version: 'local'/version: '${GIT_COMMIT}'/" ./src/environments/environment.ts
       # - name: Running Horusec Security
       #   run: |
       #     curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
