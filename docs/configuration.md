@@ -7,6 +7,10 @@ The basemap.de viewer can be customized in the [environment.ts](../src/environme
 
 Application name.
 
+`version`: string
+
+Application version displayed in the menu footer.
+
 `bkgAppId`: string
 
 App ID for BKG geocoder service.

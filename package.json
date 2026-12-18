@@ -1,6 +1,6 @@
 {
   "name": "basemap-viewer",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
