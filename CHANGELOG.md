@@ -2,7 +2,7 @@
 
 ### Maintenance
 
-* Display version hash in menu footer
+* Display version number in menu footer
 
 ## v1.4.10 (2026-12-17)
 
