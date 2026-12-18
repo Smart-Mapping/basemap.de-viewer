@@ -1,3 +1,9 @@
+## v1.4.11 (2026-12-18)
+
+### Maintenance
+
+* Display version number in menu footer
+
 ## v1.4.10 (2026-12-17)
 
 ### Maintenance
